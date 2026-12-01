@@ -58,7 +58,7 @@
 .p-select { width: 100%; padding: 0 8px; }
 .p-buy { display: flex; gap: 8px; }
 .p-qty { width: 64px; text-align: center; font-weight: 500; font-size: 14px; }
-.p-add { flex: 1; height: 38px; background: var(--blue); color: #fff; border: 0; border-radius: var(--radius); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
+.p-add { flex: 1; height: 38px; background: var(--blue); color: #0a1520; border: 0; border-radius: var(--radius); font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color .15s; }
 .p-add:hover { background: var(--blue-d); }
 .p-select:focus, .p-qty:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); }
 
@@ -123,8 +123,8 @@
   .filters::-webkit-scrollbar { display: none; }
   .filter-pill { width: auto; flex-shrink: 0; border: 1px solid var(--field); border-radius: 999px; padding: 6px 14px; font-size: 14px; white-space: nowrap; }
   .filter-pill::before { display: none; }
-  .filter-pill[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #fff; }
-  .filter-pill[aria-pressed="true"] .pill-count { color: #dbe4ff; }
+  .filter-pill[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: #0a1520; }
+  .filter-pill[aria-pressed="true"] .pill-count { color: #0d2535; }
   .pill-count { margin-inline-start: 4px; }
   .toolbar { flex-wrap: wrap; }
   .tb-search { flex-basis: 100%; max-width: none; }
