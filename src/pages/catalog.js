@@ -105,6 +105,9 @@ grid.addEventListener('change', e => {
 bindAddToQuote(grid, id => products.find(p => p.id === id));
 
 initHeader();
+const updateCatalogTitle = () => { document.title = document.documentElement.lang === 'en' ? 'Product catalog – LED IT BE' : 'קטלוג מוצרים – LED IT BE'; };
+updateCatalogTitle();
+document.addEventListener('lang:change', updateCatalogTitle);
 const db = await data();
 [products, categories] = await Promise.all([db.listProducts(), db.listCategories()]);
 if (filter !== 'all' && !categories.some(c => c.id === filter)) filter = 'all';

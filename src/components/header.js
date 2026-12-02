@@ -24,8 +24,11 @@ function renderBadge() {
   });
 }
 
-function updateSearchPlaceholders(lang) {
+/** Update all bilingual text that cannot use .he-text/.en-text spans (placeholders, options, aria-labels) */
+export function applyLangUI(lang) {
   const isEn = lang === 'en';
+
+  // Nav search inputs
   document.querySelectorAll('#site-q, #mm-q').forEach(el => {
     el.placeholder = isEn ? 'Search by product name or SKU' : 'מה אתם מחפשים? שם מוצר או מק"ט · Search';
   });
@@ -35,6 +38,32 @@ function updateSearchPlaceholders(lang) {
   document.querySelectorAll('label[for="mm-q"]').forEach(el => {
     el.textContent = isEn ? 'Search products' : 'חיפוש מוצר / Search';
   });
+
+  // Catalog search input (data-placeholder-he / data-placeholder-en)
+  document.querySelectorAll('[data-placeholder-he][data-placeholder-en]').forEach(el => {
+    el.placeholder = isEn ? el.dataset.placeholderEn : el.dataset.placeholderHe;
+  });
+
+  // Sort dropdown options (data-he / data-en)
+  document.querySelectorAll('select option[data-he][data-en]').forEach(opt => {
+    opt.textContent = isEn ? opt.dataset.en : opt.dataset.he;
+  });
+
+  // Quote page aria-labels on qty buttons / inputs / remove buttons
+  document.querySelectorAll('[data-qty-label]').forEach(el => {
+    const model = el.dataset.qtyLabel;
+    el.setAttribute('aria-label', isEn ? `Quantity for ${model}` : `כמות ${model}`);
+  });
+  document.querySelectorAll('[data-rm-label]').forEach(el => {
+    const model = el.dataset.rmLabel;
+    el.setAttribute('aria-label', isEn ? `Remove ${model}` : `הסר ${model}`);
+  });
+  document.querySelectorAll('[data-dec-label]').forEach(el => {
+    el.setAttribute('aria-label', isEn ? 'Decrease quantity' : 'הפחת כמות');
+  });
+  document.querySelectorAll('[data-inc-label]').forEach(el => {
+    el.setAttribute('aria-label', isEn ? 'Increase quantity' : 'הוסף כמות');
+  });
 }
 
 export function initHeader() {
@@ -42,9 +71,8 @@ export function initHeader() {
   initMobileMenu();
   renderBadge();
   onChange(renderBadge);
-  // sync search placeholders on load and on language change
   import('../lib/i18n.js').then(({ getLang }) => {
-    updateSearchPlaceholders(getLang());
-    document.addEventListener('lang:change', e => updateSearchPlaceholders(e.detail.lang));
+    applyLangUI(getLang());
+    document.addEventListener('lang:change', e => applyLangUI(e.detail.lang));
   });
 }

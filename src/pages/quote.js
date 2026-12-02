@@ -1,6 +1,6 @@
 import '../styles/site.css';
 import '../styles/quote.css';
-import { initHeader } from '../components/header.js';
+import { initHeader, applyLangUI } from '../components/header.js';
 import * as quote from '../lib/quote-cart.js';
 import { data } from '../lib/data/index.js';
 import { esc, t } from '../lib/html.js';
@@ -31,11 +31,11 @@ function render() {
     <div class="q-item" data-testid="quote-item" data-i="${i}">
       <div><div class="q-model"><a href="product.html?id=${encodeURIComponent(it.productId)}${it.sku ? `&sku=${it.sku}` : ''}">${esc(it.model)}</a></div><div class="q-variant">${it.variant ? `${esc(it.variant)} · ` : ''}${it.sku ? `<span dir="ltr">${t('מק"ט', 'SKU')} ${esc(it.sku)}</span>` : ''}</div></div>
       <div class="q-qty">
-        <button type="button" data-d="-1" aria-label="הפחת כמות">−</button>
-        <input type="number" min="1" inputmode="numeric" value="${it.qty}" aria-label="כמות ${esc(it.model)}">
-        <button type="button" data-d="1" aria-label="הוסף כמות">+</button>
+        <button type="button" data-d="-1" data-dec-label aria-label="הפחת כמות">−</button>
+        <input type="number" min="1" inputmode="numeric" value="${it.qty}" data-qty-label="${esc(it.model)}" aria-label="כמות ${esc(it.model)}">
+        <button type="button" data-d="1" data-inc-label aria-label="הוסף כמות">+</button>
       </div>
-      <button type="button" class="q-remove" data-rm aria-label="הסר ${esc(it.model)}">${t('הסר', 'Remove')}</button>
+      <button type="button" class="q-remove" data-rm data-rm-label="${esc(it.model)}" aria-label="הסר ${esc(it.model)}">${t('הסר', 'Remove')}</button>
       ${(h => (h ? `<div class="q-pack" data-testid="pack-hint">${h}</div>` : ''))(p ? packHint(p, it.qty) : '')}
     </div>`;
   }).join('');
@@ -146,8 +146,12 @@ document.addEventListener('click', e => {
 });
 
 initHeader();
-quote.onChange(render);
+const updateQuoteTitle = () => { document.title = document.documentElement.lang === 'en' ? 'Quote list – LED IT BE' : 'סל הצעת מחיר – LED IT BE'; };
+updateQuoteTitle();
+document.addEventListener('lang:change', updateQuoteTitle);
+quote.onChange(() => { render(); import('../lib/i18n.js').then(({ getLang }) => applyLangUI(getLang())); });
 render();
 const db = await data();
 products = new Map((await db.listProducts()).map(p => [p.id, p]));
 render();
+import('../lib/i18n.js').then(({ getLang }) => applyLangUI(getLang()));

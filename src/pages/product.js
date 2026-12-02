@@ -59,10 +59,12 @@ function view(p) {
 }
 
 if (!p || p.published === false) {
-  document.title = 'מוצר לא נמצא – LED IT BE';
+  document.title = 'Product not found – LED IT BE';
   root.innerHTML = `<div class="not-found" data-testid="not-found"><h1>${t('המוצר לא נמצא', 'Product not found')}</h1><p><a href="catalog.html">${t('חזרה לקטלוג ←', '← Back to catalog')}</a></p></div>`;
 } else {
-  document.title = `${plainName(p, 'he')} | LED IT BE`;
+  const updateTitle = () => { document.title = `${plainName(p)} | LED IT BE`; };
+  updateTitle();
+  document.addEventListener('lang:change', updateTitle);
   document.querySelector('meta[name="description"]')?.setAttribute('content', `${p.name.he} – מק"ט ${p.skus.join(', ')}. בקשת הצעת מחיר.`);
   document.getElementById('crumb-model').textContent = plainName(p);
   root.innerHTML = view(p);
