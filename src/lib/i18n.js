@@ -2,7 +2,11 @@
 const KEY = 'led_lang';
 
 export function getLang() {
-  try { return localStorage.getItem(KEY) === 'en' ? 'en' : 'he'; } catch { return 'he'; }
+  try {
+    const saved = localStorage.getItem(KEY);
+    if (saved === 'he') return 'he';
+    return 'en'; // default to English
+  } catch { return 'en'; }
 }
 
 export function applyLang(lang) {

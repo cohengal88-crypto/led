@@ -24,9 +24,27 @@ function renderBadge() {
   });
 }
 
+function updateSearchPlaceholders(lang) {
+  const isEn = lang === 'en';
+  document.querySelectorAll('#site-q, #mm-q').forEach(el => {
+    el.placeholder = isEn ? 'Search by product name or SKU' : 'מה אתם מחפשים? שם מוצר או מק"ט · Search';
+  });
+  document.querySelectorAll('label[for="site-q"]').forEach(el => {
+    el.textContent = isEn ? 'Search by name or SKU' : 'חיפוש מוצר לפי שם או מק"ט / Search by name or SKU';
+  });
+  document.querySelectorAll('label[for="mm-q"]').forEach(el => {
+    el.textContent = isEn ? 'Search products' : 'חיפוש מוצר / Search';
+  });
+}
+
 export function initHeader() {
   initLang();
   initMobileMenu();
   renderBadge();
   onChange(renderBadge);
+  // sync search placeholders on load and on language change
+  import('../lib/i18n.js').then(({ getLang }) => {
+    updateSearchPlaceholders(getLang());
+    document.addEventListener('lang:change', e => updateSearchPlaceholders(e.detail.lang));
+  });
 }
