@@ -63,13 +63,26 @@ const SHAPES = {
     <path d="M74 96 C100 30, 140 30, 158 70 S205 112, 226 48" fill="none" stroke="#fff" stroke-width="12.6" stroke-linecap="round"/>
     <path d="M74 96 C100 30, 140 30, 158 70 S205 112, 226 48" fill="none" stroke="${c.length > 1 ? 'url(#GID)' : c[0]}" stroke-width="6" stroke-linecap="round" opacity=".9"/>`,
   pixel: c => {
-    let s = `<path d="M6 100 H234 M6 106 H234" stroke="${WIRE}" stroke-width="2"/>`;
-    [30, 75, 120, 165, 210].forEach((x, i) => {
-      s += `<path d="M${x} 90 V103" stroke="${INK}" stroke-width="1"/>
-        <rect x="${x - 13}" y="82" width="26" height="6" rx="1.5" fill="${PART}" stroke="${INK}" stroke-width="1"/>
-        <rect x="${x - 9}" y="56" width="18" height="26" fill="#fff" stroke="${INK}" stroke-width="1.1"/>
-        <path d="M${x - 9} 56 A9 9 0 0 1 ${x + 9} 56 Z" fill="${pick(c, i)}" stroke="${INK}" stroke-width="1"/>
-        <circle cx="${x}" cy="52" r="16" fill="${pick(c, i)}" opacity=".18"/>`;
+    // 5 pixel LEDs on a string — round dome style (like 9mm pin-type used in sign letters)
+    const positions = [26, 68, 120, 172, 214];
+    let s = `<path d="M6 102 H234 M6 108 H234" stroke="${WIRE}" stroke-width="1.8"/>`;
+    positions.forEach((x, i) => {
+      const col = pick(c, i);
+      const isRgb = !col || col.startsWith('url');
+      const fill = isRgb ? `url(#GID)` : col;
+      // wire connection line
+      s += `<line x1="${x}" y1="99" x2="${x}" y2="90" stroke="${INK}" stroke-width=".9"/>`;
+      // base / housing (small rectangular base)
+      s += `<rect x="${x - 8}" y="86" width="16" height="6" rx="1.5" fill="${PART}" stroke="${INK}" stroke-width=".9"/>`;
+      // body (cylindrical base)
+      s += `<rect x="${x - 7}" y="62" width="14" height="24" rx="1" fill="white" stroke="${INK}" stroke-width=".9"/>`;
+      // dome (half circle top — the characteristic round head)
+      s += `<ellipse cx="${x}" cy="62" rx="7" ry="3" fill="white" stroke="${INK}" stroke-width=".9"/>`;
+      s += `<path d="M${x - 7} 62 A7 12 0 0 1 ${x + 7} 62" fill="${fill}" opacity=".85" stroke="${INK}" stroke-width=".9"/>`;
+      // glow halo
+      s += `<circle cx="${x}" cy="58" r="12" fill="${fill}" opacity=".12"/>`;
+      // LED chip inside (tiny rectangle visible through body)
+      s += `<rect x="${x - 3}" y="68" width="6" height="6" rx=".5" fill="${fill}" opacity=".6"/>`;
     });
     return s;
   },
