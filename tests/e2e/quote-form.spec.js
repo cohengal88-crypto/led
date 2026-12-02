@@ -20,13 +20,13 @@ test('form is hidden when the cart is empty', async ({ page }) => {
   await expect(page.locator('#quote-form')).toBeHidden();
 });
 
-test('required fields show Hebrew errors and focus the first invalid field', async ({ page }) => {
+test('required fields show English errors and focus the first invalid field', async ({ page }) => {
   await addProduct(page, 'pixel-12001');
   await openQuote(page);
   await page.click('#submit-btn');
-  await expect(page.locator('#e-name')).toHaveText('נא למלא שם מלא');
-  await expect(page.locator('#e-phone')).toContainText('טלפון לא תקין');
-  await expect(page.locator('#e-email')).toHaveText('כתובת מייל לא תקינה');
+  await expect(page.locator('#e-name')).toHaveText('Please enter your full name');
+  await expect(page.locator('#e-phone')).toContainText('Invalid phone number');
+  await expect(page.locator('#e-email')).toHaveText('Invalid email address');
   await expect(page.locator('#f-name')).toBeFocused();
   await expect(page.locator('#f-name')).toHaveAttribute('aria-invalid', 'true');
 

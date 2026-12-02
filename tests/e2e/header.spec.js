@@ -1,20 +1,21 @@
 import { test, expect } from '@playwright/test';
 
-test('language toggle switches to English and persists across pages', async ({ page, isMobile }) => {
+test('language toggle switches to Hebrew and persists across pages', async ({ page, isMobile }) => {
   await page.goto('/');
+  // default is English; click toggle to switch to Hebrew
   if (isMobile) {
     await page.click('#hamburger');
     await page.click('#mm-lang-btn');
   } else {
     await page.click('#lang-toggle');
   }
-  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('h1 .en-text')).toBeVisible();
-  await expect(page.locator('h1 .he-text')).toBeHidden();
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('h1 .he-text')).toBeVisible();
+  await expect(page.locator('h1 .en-text')).toBeHidden();
 
   await page.goto('/quote.html');
-  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-  await expect(page.locator('.quote-title .en-text')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'he');
+  await expect(page.locator('.quote-title .he-text')).toBeVisible();
 });
 
 test('mobile menu opens and closes', async ({ page, isMobile }) => {

@@ -4,7 +4,7 @@ test('home contact form: validation, submit, saved message', async ({ page }) =>
   await page.goto('/#contact');
   await page.locator('#contact-form[data-ready]').waitFor({ state: 'attached' });
   await page.click('#c-submit');
-  await expect(page.locator('#ce-message')).toHaveText('נא לכתוב כמה מילים');
+  await expect(page.locator('#ce-message')).toHaveText('Please write a few words');
   await expect(page.locator('#c-name')).toBeFocused();
 
   await page.fill('#c-name', 'יוסי');

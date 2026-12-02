@@ -8,7 +8,7 @@ for (const pg of PAGES) {
       await page.goto(pg.path);
       await page.waitForLoadState('load');
       await expect(page).toHaveTitle(pg.title);
-      expect(await page.getAttribute('html', 'dir')).toBe('rtl');
+      expect(await page.getAttribute('html', 'dir')).toBe('ltr');
       expect(errors, errors.join('\n')).toEqual([]);
     });
 
